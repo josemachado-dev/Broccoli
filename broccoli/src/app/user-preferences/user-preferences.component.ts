@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 class Languages {
   public id: string;
@@ -6,9 +8,11 @@ class Languages {
 }
 
 @Component({
+  standalone: true,
   selector: 'app-user-preferences',
   templateUrl: './user-preferences.component.html',
-  styleUrls: ['./user-preferences.component.css']
+  styleUrls: ['./user-preferences.component.css'],
+  imports: [CommonModule, FormsModule]
 })
 
 export class UserPreferencesComponent implements OnInit {

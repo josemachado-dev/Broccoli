@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { saveAs } from 'file-saver';
-import { stringify } from '@angular/compiler/src/util';
+import { downloadFile } from '../download-file';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 class Row {
   data : string[]
@@ -11,9 +12,11 @@ class Row {
 }
 
 @Component({
+  standalone: true,
   selector: 'app-table',
   templateUrl: './table.component.html',
-  styleUrls: ['./table.component.css']
+  styleUrls: ['./table.component.css'],
+  imports: [CommonModule, FormsModule]
 })
 
 export class TableComponent {
@@ -99,9 +102,9 @@ export class TableComponent {
     var fileToDownload = new Blob([fileContent], {type: "application/json;charset=utf-8"});
     
     if(this.tableName != ""){
-      saveAs(fileToDownload, this.tableName+".json");
+      downloadFile(fileToDownload, this.tableName+".json");
     }else{
-      saveAs(fileToDownload, "Broccoli_NewTable.json");
+      downloadFile(fileToDownload, "Broccoli_NewTable.json");
     }
   }
 

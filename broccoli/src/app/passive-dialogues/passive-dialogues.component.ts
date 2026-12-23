@@ -1,11 +1,13 @@
 import { Component, OnInit } from '@angular/core';
-import { saveAs } from 'file-saver';
-import { stringify } from '@angular/compiler/src/util';
+import { downloadFile } from '../download-file';
+import { FormsModule } from '@angular/forms';
 
 @Component({
+  standalone: true,
   selector: 'app-passive-dialogues',
   templateUrl: './passive-dialogues.component.html',
-  styleUrls: ['./passive-dialogues.component.css']
+  styleUrls: ['./passive-dialogues.component.css'],
+  imports: [FormsModule]
 })
 export class PassiveDialoguesComponent implements OnInit {
 
@@ -48,9 +50,9 @@ export class PassiveDialoguesComponent implements OnInit {
     var fileToDownload = new Blob([fileContent], {type: "application/json;charset=utf-8"});
     
     if(this.scriptName != ""){
-      saveAs(fileToDownload, this.scriptName+".json");
+      downloadFile(fileToDownload, this.scriptName+".json");
     }else{
-      saveAs(fileToDownload, "Broccoli_NewScript.json");
+      downloadFile(fileToDownload, "Broccoli_NewScript.json");
     }
   }
 }

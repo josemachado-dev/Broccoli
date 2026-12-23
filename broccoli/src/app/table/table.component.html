@@ -45,8 +45,7 @@
 
         <th
           *ngFor="let column of columns;
-          let index = index;
-          trackBy: trackByIndex('title', index)"
+          let index = index"
           (click)="editColumnTitle(index, $event)"
           class="column-title"
         >
@@ -76,15 +75,13 @@
 
       <tr 
         *ngFor="let row of rows;
-        let rowIndex = index;
-        trackBy: trackByIndex(rowIndex, 'data')"
+        let rowIndex = index"
       >
         <td>{{rowIndex+1}}</td>
 
         <td
           *ngFor="let item of row.data;
-          let dataIndex = index;
-          trackBy: trackByIndex(rowIndex, dataIndex)"
+          let dataIndex = index"
           >
             <input 
               [(ngModel)]="rows[rowIndex].data[dataIndex]"
